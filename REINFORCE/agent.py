@@ -26,3 +26,17 @@ class ReinforceAgent:
         self.log_probs.append(dist.log_prob(action))
     
         return action.item()
+
+    def store_reward(self, reward):
+    self.rewards.append(reward)
+
+    def compute_returns(self):
+    
+        G = 0
+        returns = []
+    
+        for reward in reversed(self.rewards):
+            G = reward + self.gamma * G
+            returns.insert(0, G)
+    
+        return torch.tensor(returns, dtype=torch.float32)
