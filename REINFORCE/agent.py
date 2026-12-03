@@ -1,3 +1,10 @@
+import torch
+import torch.optim as optim
+
+from torch.distributions import Categorical
+from network import Network
+import config
+
 class ReinforceAgent:
 
     def __init__(self, gamma, lr, n_obs, n_hidden, n_actions):
