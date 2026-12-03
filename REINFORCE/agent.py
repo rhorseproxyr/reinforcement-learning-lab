@@ -38,5 +38,32 @@ class ReinforceAgent:
         for reward in reversed(self.rewards):
             G = reward + self.gamma * G
             returns.insert(0, G)
-    
+
         return torch.tensor(returns, dtype=torch.float32)
+
+    def learn(self):
+
+    # Récupération des retours actualisés
+    returns_tensor = self.compute_returns()
+
+    # Regroupement des log-probabilités
+    logprob_tensor = torch.stack(self.log_probs)
+
+    # Calcul de la loss REINFORCE
+    loss = -(returns_tensor * logprob_tensor).sum()
+
+    # Réinitialisation des gradients
+    self.optimizer.zero_grad()
+
+    # Calcul des gradients
+    loss.backward()
+
+    # Modification des poids
+    self.optimizer.step()
+
+    # Nettoyage des données de l'épisode
+    self.rewards.clear()
+    self.log_probs.clear()
+
+    # Conversion en nombre Python pour les statistiques
+    return loss.item()
